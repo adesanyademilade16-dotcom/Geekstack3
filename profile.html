@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Profile | Geegstack University</title>
+  <link rel="stylesheet" href="create.css">
+  <style>
+  .profile-container {
+  width: 90%;
+  max-width: 500px;
+  margin: 120px auto;
+  background: rgba(255, 255, 255, 0.8);
+  padding: 30px 20px;
+  border-radius: 20px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.15);
+  text-align: center;
+  position: relative;
+}
+
+/* Avatar styling */
+.avatar {
+  font-size: 60px;
+  width: 110px;
+  height: 110px;
+  margin: -90px auto 10px;
+  border-radius: 50%;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  border: 3px solid #4ad;
+  background: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Profile text */
+.profile-data {
+  text-align: left;
+  margin-top: 25px;
+}
+
+.profile-data p {
+  margin: 10px 0;
+  font-size: 17px;
+}
+
+/* Logout button */
+.logout-btn {
+  margin-top: 20px;
+  background: #f33;
+  padding: 10px 20px;
+  color: white;
+  font-size: 16px;
+  border-radius: 8px;
+}
+
+.logout-btn:hover {
+  background: #c00;
+}
+
+/* Sidebar responsiveness */
+.sidebar {
+  width: 250px;
+  background: #0f1724;
+  height: 100%;
+  position: fixed;
+  top: 0;
+  left: -250px;
+  padding-top: 80px;
+  transition: 0.3s ease;
+  z-index: 999;
+}
+
+.sidebar a {
+  display: block;
+  padding: 15px 25px;
+  font-size: 18px;
+  color: white;
+  text-decoration: none;
+}
+
+/* Overlay */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.4);
+  display: none;
+  z-index: 998;
+}
+
+/* Header */
+header {
+  text-align: center;
+  padding: 15px 0;
+  font-size: 22px;
+  color: white;
+  background: #4ad;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 900;
+}
+
+/* Menu icon */
+.menu-icon {
+  font-size: 26px;
+  color: white;
+  position: fixed;
+  top: 15px;
+  left: 15px;
+  z-index: 1000;
+  cursor: pointer;
+}
+
+/* 📱 Mobile view adjustments */
+@media (max-width: 480px) {
+  .profile-container {
+    margin-top: 140px;
+    padding: 25px 15px;
+  }
+
+  .avatar {
+    width: 100px;
+    height: 100px;
+    font-size: 50px;
+  }
+
+  header {
+    font-size: 20px;
+  }
+
+  .profile-data p {
+    font-size: 15px;
+  }
+
+  .sidebar a {
+    font-size: 16px;
+  }
+}
+  </style>
+</head>
+<body>
+
+<!-- Sidebar Toggle Button -->
+<div class="menu-icon" onclick="toggleSidebar()">☰</div>
+
+<!-- Sidebar Menu -->
+<div class="sidebar" id="sidebar">
+  <a href="fees.html">💳 Fees</a>
+  <a href="result.html">📊 Results</a>
+  <a href="login.html">🚪 Logout</a>
+</div>
+
+<!-- Overlay -->
+<div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+<header>
+  📘 Geegstack University
+</header>
+
+<div class="profile-container">
+  <div class="avatar" id="avatar">🧑‍🎓</div>
+  <h2 id="profileName">Student Name</h2>
+
+  <div class="profile-data">
+    <p><strong>Matric No:</strong> <span id="matric"></span></p>
+    <p><strong>Email:</strong> <span id="email"></span></p>
+    <p><strong>DOB:</strong> <span id="dob"></span></p>
+    <p><strong>Gender:</strong> <span id="gender"></span></p>
+    <p><strong>Bio:</strong> <span id="bio"></span></p>
+  </div>
+
+  <button class="logout-btn" onclick="logout()">Logout</button>
+</div>
+
+<footer>&copy; Geegstack University <span id="year"></span></footer>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // 🔐 Check if logged in
+  const loggedIn = localStorage.getItem("isLoggedIn");
+  const userEmail = localStorage.getItem("loggedInEmail");
+  const userData = localStorage.getItem(userEmail);
+  const user = userData ? JSON.parse(userData) : null;
+
+  if (!loggedIn || !user) {
+    alert("You must log in first.");
+    window.location.href = "login.html";
+  } else {
+    document.getElementById("profileName").textContent = user.name;
+    document.getElementById("matric").textContent = user.matric;
+    document.getElementById("email").textContent = user.email;
+    document.getElementById("dob").textContent = user.dob;
+    document.getElementById("gender").textContent = user.gender;
+    document.getElementById("bio").textContent = user.bio;
+  }
+
+  // 📂 Sidebar Toggle
+  function toggleSidebar() {
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('overlay');
+    if (sidebar.style.left === '0px') {
+      sidebar.style.left = '-250px';
+      overlay.style.display = 'none';
+    } else {
+      sidebar.style.left = '0px';
+      overlay.style.display = 'block';
+    }
+  }
+
+  // 🚪 Logout Function
+  function logout() {
+    localStorage.removeItem("isLoggedIn");
+    localStorage.removeItem("loggedInEmail");
+    window.location.href = "login.html";
+  }
+</script>
+
+</body>
+</html>
+
